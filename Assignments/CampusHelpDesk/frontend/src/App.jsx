@@ -87,7 +87,7 @@ function App() {
             <input
               type="text"
               name="studentName"
-              placeholder="e.g. Krishna"
+              placeholder="e.g. Ketan"
               value={form.studentName}
               onChange={handleChange}
               required

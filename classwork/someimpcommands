@@ -1,0 +1,4 @@
+to run a react file-->npm run dev
+to include cors-->npm i express cors
+to create a react file-->npm create vite@latest "Filename(without quotes)"
+to include json file-->npm -y 
