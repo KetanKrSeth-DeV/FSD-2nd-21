@@ -51,4 +51,4 @@
 .deadline-popover b, .deadline-popover small, .deadline-popover p { font-size: 12px; }
 .deadline-popover small, .deadline-popover p { color: var(--muted); }
 .main-content { padding: 32px 38px 48px; max-width: 1600px; margin: 0 auto; }
-.menu-toggle, .mobile-close, .sidebar-scrim { display: none; }
+.icon-button.menu-toggle, .icon-button.mobile-close, .sidebar-scrim { display: none; }
