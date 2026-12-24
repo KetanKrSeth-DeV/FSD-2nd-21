@@ -45,6 +45,8 @@ Set `MONGODB_URI` in the Vercel project environment variables for persistent sha
 
 For a CLI deployment, run `vercel link` and `vercel deploy --prod` from this directory.
 
+For Git-based deployments, select `main` as the production branch. When importing the coursework repository, set the Vercel root directory to `PROJECT`. When importing the standalone StudyLane repository, use the repository root. Vercel reads the included build and output settings from `vercel.json`.
+
 ## API
 
 | Method | Path | Purpose |
