@@ -23,3 +23,16 @@ export function validateCourse(input) {
   if (!COURSE_COLORS.includes(input.color)) throw new InputError('Choose a valid course color.');
   return { code, name, color: input.color };
 }
+
+export function validateAssignment(input) {
+  const title = requiredText(input.title, 'Title', 120);
+  const courseId = requiredText(input.courseId, 'Course', 100);
+  if (!isDateString(input.dueDate)) throw new InputError('Enter a valid due date.');
+  if (!PRIORITIES.includes(input.priority)) throw new InputError('Choose a valid priority.');
+  if (typeof input.completed !== 'boolean') throw new InputError('Completion must be true or false.');
+  if (input.notes != null && (typeof input.notes !== 'string' || input.notes.length > 2000)) {
+    throw new InputError('Notes must contain at most 2000 characters.');
+  }
+  return { title, courseId, dueDate: input.dueDate, priority: input.priority,
+    completed: input.completed, notes: (input.notes || '').trim() };
+}
