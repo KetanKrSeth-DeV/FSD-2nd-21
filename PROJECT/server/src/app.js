@@ -38,6 +38,18 @@ export function createApp(getStore = createStoreProvider()) {
     res.json(await store.update('courses', current._id, input));
   });
 
+  router.delete('/courses/:id', async (req, res) => {
+    const store = await getStore();
+    const current = await store.find('courses', req.params.id);
+    if (!current) throw new InputError('Course not found.', 404);
+    const assignments = await store.list('assignments');
+    if (assignments.some(item => item.courseId === current._id)) {
+      throw new InputError('Move or delete this course’s assignments first.', 409);
+    }
+    await store.remove('courses', current._id);
+    res.status(204).end();
+  });
+
   app.use('/api', router);
   app.use('/', router);
   app.use((_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
