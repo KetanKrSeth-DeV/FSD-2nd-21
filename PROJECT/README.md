@@ -2,6 +2,8 @@
 
 StudyLane is a MERN workspace for organizing courses, assignments and upcoming deadlines. It includes a dashboard, assignment management, a course directory and a monthly calendar.
 
+**Live site** [https://studylane-mern.vercel.app](https://studylane-mern.vercel.app)
+
 ## Features
 
 - Track open and completed assignments with course, priority, due date and notes.
@@ -58,4 +60,4 @@ Course deletion is blocked while assignments reference that course. Assignment d
 
 ## Verification
 
-Run `npm test` for API tests and `npm run build` to build the client.
+Run `npm test` for API and calendar calculation tests. Run `npm run build` to build the client.
