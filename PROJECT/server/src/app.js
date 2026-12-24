@@ -61,6 +61,21 @@ export function createApp(getStore = createStoreProvider()) {
     res.status(201).json(await store.insert('assignments', { _id: createId(), ...input }));
   });
 
+  router.patch('/assignments/:id', async (req, res) => {
+    const store = await getStore();
+    const current = await store.find('assignments', req.params.id);
+    if (!current) throw new InputError('Assignment not found.', 404);
+    const input = validateAssignment({ ...current, ...req.body });
+    await checkAssignmentCourse(store, input.courseId);
+    res.json(await store.update('assignments', current._id, input));
+  });
+
+  router.delete('/assignments/:id', async (req, res) => {
+    const store = await getStore();
+    if (!await store.remove('assignments', req.params.id)) throw new InputError('Assignment not found.', 404);
+    res.status(204).end();
+  });
+
   app.use('/api', router);
   app.use('/', router);
   app.use((_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
