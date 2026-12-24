@@ -50,6 +50,17 @@ export function createApp(getStore = createStoreProvider()) {
     res.status(204).end();
   });
 
+  async function checkAssignmentCourse(store, courseId) {
+    if (!await store.find('courses', courseId)) throw new InputError('Course not found.', 404);
+  }
+
+  router.post('/assignments', async (req, res) => {
+    const input = validateAssignment({ completed: false, notes: '', ...req.body });
+    const store = await getStore();
+    await checkAssignmentCourse(store, input.courseId);
+    res.status(201).json(await store.insert('assignments', { _id: createId(), ...input }));
+  });
+
   app.use('/api', router);
   app.use('/', router);
   app.use((_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
