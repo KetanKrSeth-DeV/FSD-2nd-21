@@ -6,6 +6,7 @@ Full-stack development coursework, including class exercises, assignments and th
 
 **StudyLane** is a MERN academic workspace for courses, assignments and deadlines.
 
+- [Live website](https://studylane-mern.vercel.app)
 - [Project source and setup](PROJECT/README.md)
 - [Standalone repository](https://github.com/KetanKrSeth-DeV/StudyLane-MERN)
 
