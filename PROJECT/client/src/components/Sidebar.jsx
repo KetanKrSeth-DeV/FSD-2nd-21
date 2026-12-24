@@ -9,7 +9,7 @@ const links = [
   { to: '/calendar', label: 'Calendar', icon: CalendarDays },
 ];
 
-export function Sidebar({ name, open, onClose, onProfile }) {
+export function Sidebar({ name, storageMode, open, onClose, onProfile }) {
   const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase();
   return <>
     {open && <button className="sidebar-scrim" aria-label="Close navigation" onClick={onClose}/>}
@@ -24,7 +24,7 @@ export function Sidebar({ name, open, onClose, onProfile }) {
       </nav>
       <button className="profile-button" onClick={onProfile}>
         <span className="avatar">{initials}</span>
-        <span className="profile-copy"><strong>{name}</strong><small>Student workspace</small></span>
+        <span className="profile-copy"><strong>{name}</strong><small>{storageMode === 'demo' ? 'Demo · this device' : 'Student workspace'}</small></span>
         <ChevronUp size={16} className="profile-chevron"/>
       </button>
     </aside>

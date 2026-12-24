@@ -17,7 +17,7 @@ const pageNames = { '/': 'Overview', '/assignments': 'Assignments', '/courses': 
 
 export default function App() {
   const workspace = useWorkspace();
-  const { courses, assignments, loading, error, reload, save, remove } = workspace;
+  const { courses, assignments, storageMode, loading, error, reload, save, remove } = workspace;
   const location = useLocation();
   const [name, setName] = useState(() => localStorage.getItem('studylane-name') || 'Ketan Seth');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -60,7 +60,7 @@ export default function App() {
   };
   const stats = workspaceStats(assignments);
   return <div className="app-shell">
-    <Sidebar name={name} open={menuOpen} onClose={() => setMenuOpen(false)} onProfile={() => open('profile')}/>
+    <Sidebar name={name} storageMode={storageMode} open={menuOpen} onClose={() => setMenuOpen(false)} onProfile={() => open('profile')}/>
     <div className="main-shell">
       <Topbar page={pageNames[location.pathname] || 'Workspace'} upcoming={stats.upcoming}
         onMenu={() => setMenuOpen(true)} onAssignment={item => open('assignment', item)}/>

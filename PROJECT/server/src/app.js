@@ -3,7 +3,7 @@ import { createStoreProvider } from './store.js';
 import { createId } from './utils.js';
 import { InputError, validateCourse, validateAssignment } from './validation.js';
 
-export function createApp(getStore = createStoreProvider()) {
+export function createApp(getStore = createStoreProvider(), storageMode = process.env.MONGODB_URI ? 'mongodb' : 'demo') {
   const app = express();
   const router = express.Router();
   app.use(express.json({ limit: '32kb' }));
@@ -12,7 +12,7 @@ export function createApp(getStore = createStoreProvider()) {
   router.get('/workspace', async (_req, res) => {
     const store = await getStore();
     const [courses, assignments] = await Promise.all([store.list('courses'), store.list('assignments')]);
-    res.json({ courses, assignments });
+    res.json({ courses, assignments, storageMode });
   });
 
   async function checkCourseCode(store, code, exceptId) {
