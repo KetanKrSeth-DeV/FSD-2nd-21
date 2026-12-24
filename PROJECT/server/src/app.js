@@ -15,6 +15,29 @@ export function createApp(getStore = createStoreProvider()) {
     res.json({ courses, assignments });
   });
 
+  async function checkCourseCode(store, code, exceptId) {
+    const courses = await store.list('courses');
+    if (courses.some(course => course.code === code && course._id !== exceptId)) {
+      throw new InputError('A course with this code already exists.', 409);
+    }
+  }
+
+  router.post('/courses', async (req, res) => {
+    const input = validateCourse(req.body || {});
+    const store = await getStore();
+    await checkCourseCode(store, input.code);
+    res.status(201).json(await store.insert('courses', { _id: createId(), ...input }));
+  });
+
+  router.patch('/courses/:id', async (req, res) => {
+    const store = await getStore();
+    const current = await store.find('courses', req.params.id);
+    if (!current) throw new InputError('Course not found.', 404);
+    const input = validateCourse({ ...current, ...req.body });
+    await checkCourseCode(store, input.code, current._id);
+    res.json(await store.update('courses', current._id, input));
+  });
+
   app.use('/api', router);
   app.use('/', router);
   app.use((_req, res) => res.status(404).json({ error: 'Endpoint not found.' }));
