@@ -1,0 +1,69 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import './styles/layout.css';
+@import './styles/dashboard.css';
+@import './styles/pages.css';
+@import './styles/responsive.css';
+
+:root {
+  font-family: 'Plus Jakarta Sans Variable', 'Segoe UI', sans-serif;
+  color: #252945;
+  background: #f6f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #252945;
+  --muted: #70758d;
+  --line: #e5e7f0;
+  --primary: #6155d9;
+  --surface: #fff;
+  --shadow: 0 3px 12px rgba(36, 42, 76, .035);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid #9c92ff; outline-offset: 3px;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+svg { flex-shrink: 0; }
+.tone-violet { --tone: #6758d9; --tint: #eeebff; }
+.tone-blue { --tone: #3377c6; --tint: #e7f1ff; }
+.tone-rose { --tone: #bc5480; --tint: #fceaf2; }
+.tone-amber { --tone: #a66b19; --tint: #fff2d9; }
+.tone-teal { --tone: #238378; --tint: #dff5ef; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid transparent; border-radius: 10px; min-height: 42px; padding: 0 17px;
+  font-size: 13px; font-weight: 700; white-space: nowrap; transition: background .16s, transform .16s;
+}
+.button:active { transform: translateY(1px); }
+.primary { color: white; background: var(--primary); box-shadow: 0 3px 7px #6155d92b; }
+.primary:hover { background: #5144c3; }
+.secondary { background: white; border-color: var(--line); color: var(--ink); }
+.secondary:hover, .icon-button:hover { background: #f1f0fa; }
+.small { min-height: 34px; padding: 0 12px; }
+.icon-button {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border: 0; border-radius: 9px; background: transparent; color: var(--muted);
+}
+.inline-link, .text-button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 0; }
+.inline-link { color: var(--primary); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.inline-link:hover, .text-button:hover { color: #4737bc; }
+.text-button { color: var(--ink); text-align: left; }
+.panel, .metric-card, .course-preview {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+}
+.page-stack { display: flex; flex-direction: column; gap: 24px; }
+.panel-heading, .section-heading, .page-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.panel-heading h2, .section-heading h2, .calendar-toolbar h2 { font-size: 19px; font-weight: 750; letter-spacing: -.7px; }
+.panel-heading p, .section-heading p, .page-heading p { color: var(--muted); font-size: 13px; margin-top: 5px; line-height: 1.6; }
+.page-heading h1 { font-size: clamp(27px, 3vw, 36px); letter-spacing: -1.7px; line-height: 1.2; }
+.empty-inline, .state-panel { color: var(--muted); font-size: 14px; padding: 24px 0; }
+.state-panel { display: flex; align-items: center; gap: 14px; }
